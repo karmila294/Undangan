@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan Asep & Siti</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #0f3d2e;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* OPENING */
+.opening {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#0f3d2e, #1b5e20);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 999;
+    text-align: center;
+}
+
+.opening h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+}
+
+.btn-open {
+    margin-top: 20px;
+    padding: 10px 25px;
+    border: none;
+    background: gold;
+    color: black;
+    font-weight: bold;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* SECTION */
+.section {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+/* HERO */
+.hero {
+    background: url('https://i.ibb.co/3W6K6Xz/sunda-pattern.jpg') center/cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px;
+}
+
+.hero p {
+    font-size: 20px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    color: #333;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* ANIMASI */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 1s;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #1b5e20;
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<!-- OPENING -->
+<div class="opening" id="opening">
+    <h1>Undangan Pernikahan</h1>
+    <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+    <button class="btn-open" onclick="openInvite()">Buka Undangan</button>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div>
+        <h1>Asep & Siti</h1>
+        <p>12 Desember 2026</p>
+    </div>
+</section>
+
+<!-- CONTENT -->
+<section class="section fade-in">
+    <h2>Bismillahirrahmanirrahim</h2>
+    <p>Dengan memohon rahmat Allah SWT, kami mengundang Anda untuk hadir di pernikahan kami</p>
+</section>
+
+<section class="section fade-in">
+    <div class="card">
+        <h3>Akad Nikah</h3>
+        <p>Minggu, 12 Desember 2026</p>
+        <p>09.00 WIB</p>
+    </div>
+
+    <div class="card">
+        <h3>Resepsi</h3>
+        <p>Minggu, 12 Desember 2026</p>
+        <p>11.00 WIB</p>
+    </div>
+</section>
+
+<section class="section fade-in">
+    <h2>Lokasi</h2>
+    <p>Gedung Serbaguna Sunda Rasa</p>
+    <p>Cikampek, Jawa Barat</p>
+</section>
+
+<section class="section fade-in">
+    <h2>Terima Kasih</h2>
+    <p>Merupakan kehormatan bagi kami atas kehadiran dan doa restu Anda</p>
+    <p>Hatur Nuhun 🙏</p>
+</section>
+
+<footer>
+    <p>© 2026 Undangan Digital</p>
+</footer>
+
+<script>
+function openInvite() {
+    document.getElementById("opening").style.display = "none";
+    document.getElementById("music").play();
+}
+
+/* ANIMASI SCROLL */
+const faders = document.querySelectorAll('.fade-in');
+
+window.addEventListener('scroll', () => {
+    faders.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+            el.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
